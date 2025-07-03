@@ -1,0 +1,10 @@
+server:
+  port: 8888  # par convention, le config server écoute sur 8888
+
+spring:
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/regent-ndongmo/spring-config
+          clone-on-start: true
