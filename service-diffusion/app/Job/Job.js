@@ -4,7 +4,7 @@ const fs = require('fs');
 const mongoose = require('mongoose');
 require('dotenv').config();
 
-mongoose.connect(process.env.DB_URI)
+mongoose.connect(process.env.MONGODB_URI)
 const db = mongoose.connection
 
 db.on('erro', (error) => console.log(error));
@@ -74,7 +74,6 @@ const VideoJob = {
 
     jobRunner: async () => {
 
-        
         const pendingJob = await Job.find({ status: 'pending' })
         .sort({ diffusionDate: 1 })
         .limit(1);
@@ -106,13 +105,13 @@ const VideoJob = {
         }
 
         // delete all converted jobs
-        // try {
-        //     await Job.deleteMany({ status: { $in: ['converted', 'failed'] } })
-        //     console.log('Job db clear');
+        try {
+            await Job.deleteMany({ status: { $in: ['converted'] } })
+            console.log('Job db clear');
 
-        // } catch (error) {
-        //     console.log(error)
-        // }
+        } catch (error) {
+            console.log(error)
+        }
     },
 }
 

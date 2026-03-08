@@ -1,0 +1,17 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: EmailService
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: djouyaguengc@gmail.com
+    password: quxa irfx ohrq ryza
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true

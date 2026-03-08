@@ -21,7 +21,7 @@ var diffusionSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        default: 'UPCOMING',
+        default: 'PENDING',
     },
 });
 

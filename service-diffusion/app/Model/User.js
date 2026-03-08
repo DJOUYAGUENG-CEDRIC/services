@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-const Addresse = require('./Addresse');
 //regex
 const phoneNumberRegex = /^\+2376\d{8}$/;
 const emailRegex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
@@ -20,25 +19,17 @@ var userSchema = new mongoose.Schema({
             }
         }
     },
-    mobile: {
-        type: String,
-        required: true,
-        unique: true,
-        validate: {
-            validator: function (phoneNumber) {
-                return phoneNumberRegex.test(phoneNumber)
-            }
-        }
+    role:{
+        type:String,
+        default:'user'
     },
     password: {
         type: String,
         required: true,
-        minlength: 6,
-        maxlength: 15,
     },
-    emailVerifiedAt: {
-        type: Date,
-        default: () => null
+    emailVerified: {
+        type: Boolean,
+        default: () => false
     },
     createdAt: {
         type: Date,
